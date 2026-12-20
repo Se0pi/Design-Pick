@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Pick (디자인픽) — Brand & Design System Manual v3.0</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+    <style>
+        :root {
+            --indigo: #4F46E5;
+            --cyan: #06B6D4;
+            --ink: #0F172A;
+            --slate: #475569;
+            --muted: #94A3B8;
+            --surface: #F8FAFC;
+            --border: #E2E8F0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Pretendard', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #E2E8F0;
+            color: var(--ink);
+            line-height: 1.65;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        /* Floating Action Bar (Screen Only) */
+        .manual-toolbar {
+            position: fixed;
+            top: 20px;
+            right: 24px;
+            z-index: 100;
+            display: flex;
+            gap: 10px;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(12px);
+            padding: 8px 12px;
+            border-radius: 999px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .toolbar-btn {
+            border: none;
+            background: transparent;
+            color: #F8FAFC;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 8px 16px;
+            border-radius: 999px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s;
+        }
+        .toolbar-btn:hover { background: rgba(255,255,255,0.12); }
+        .toolbar-btn.primary { background: var(--indigo); color: #fff; }
+        .toolbar-btn.primary:hover { background: #4338CA; }
+
+        /* A4 Page Container */
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 28px auto;
+            background: #FFFFFF;
+            padding: 22mm 20mm;
+            box-shadow: 0 16px 48px rgba(15, 23, 42, 0.12);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            page-break-after: always;
+            break-after: page;
+        }
+        .page:last-child { page-break-after: auto; break-after: auto; }
+
+        /* Cover Page */
+        .page.cover {
+            background: #0F172A;
+            color: #FFFFFF;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+        .cover-bg-accent {
+            position: absolute;
+            top: -120px;
+            right: -120px;
+            width: 480px;
+            height: 480px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(79,70,229,0.35) 0%, rgba(6,182,212,0.1) 50%, transparent 70%);
+            pointer-events: none;
+        }
+        .cover-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; color: var(--muted); text-transform: uppercase; }
+        .cover-center { margin: auto 0; }
+        .cover-logo { width: 88px; height: 88px; margin-bottom: 32px; }
+        .cover-kicker { font-size: 13px; font-weight: 800; letter-spacing: 2px; color: var(--cyan); text-transform: uppercase; margin-bottom: 14px; }
+        .cover-title { font-size: 48px; font-weight: 900; letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 18px; }
+        .cover-sub { font-size: 17px; color: #CBD5E1; max-width: 440px; line-height: 1.6; }
+        .cover-footer { display: flex; justify-content: space-between; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 18px; font-size: 12px; color: var(--muted); }
+
+        /* Standard Page Header & Footer */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+            margin-bottom: 24px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--muted);
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+        .page-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border);
+            padding-top: 10px;
+            margin-top: 24px;
+            font-size: 11px;
+            color: var(--muted);
+        }
+        .page-body { flex: 1; }
+
+        /* Section Typography */
+        .sec-num { font-size: 12px; font-weight: 800; color: var(--indigo); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
+        h2 { font-size: 28px; font-weight: 900; letter-spacing: -0.8px; margin-bottom: 10px; color: var(--ink); }
+        .lead { font-size: 14px; color: var(--slate); margin-bottom: 24px; max-width: 580px; }
+        h3 { font-size: 15px; font-weight: 800; margin: 22px 0 10px; color: var(--ink); }
+
+        /* Grids & Cards */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px;
+        }
+        .card-title { font-size: 14px; font-weight: 800; margin-bottom: 6px; color: var(--ink); }
+        .card-desc { font-size: 12.5px; color: var(--slate); line-height: 1.55; }
+
+        /* Logo Anatomy */
+        .logo-anatomy-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            gap: 24px;
+            margin-bottom: 18px;
+        }
+        .clearspace-frame {
+            border: 1.5px dashed var(--indigo);
+            padding: 24px;
+            position: relative;
+            background: #fff;
+            border-radius: 12px;
+        }
+        .clearspace-label {
+            position: absolute;
+            top: 5px;
+            left: 8px;
+            font-size: 10px;
+            font-weight: 800;
+            color: var(--indigo);
+            font-family: monospace;
+        }
+        .dont-box {
+            border: 1px solid #FECACA;
+            background: #FEF2F2;
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+        }
+        .dont-tag { font-size: 10px; font-weight: 800; color: #DC2626; text-transform: uppercase; margin-top: 8px; }
+
+        /* Color Swatches */
+        .swatch-card {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+        }
+        .swatch-color { height: 76px; width: 100%; }
+        .swatch-info { padding: 12px; }
+        .swatch-name { font-size: 13px; font-weight: 800; margin-bottom: 4px; }
+        .swatch-meta { font-size: 10.5px; font-family: 'Monaco', monospace; color: var(--slate); line-height: 1.5; }
+
+        /* Tables */
+        table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+        th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+        th { font-weight: 800; color: var(--slate); background: var(--surface); font-size: 11px; text-transform: uppercase; }
+        code { font-family: 'Monaco', monospace; font-size: 11px; background: var(--surface); padding: 2px 6px; border-radius: 4px; border: 1px solid var(--border); }
+
+        /* Type Specimen */
+        .type-row { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--border); padding: 12px 0; }
+        .type-meta { font-size: 11px; font-family: monospace; color: var(--slate); }
+
+        @media print {
+            body { background: #fff; }
+            .manual-toolbar { display: none !important; }
+            .page {
+                margin: 0;
+                box-shadow: none;
+                width: 100%;
+                min-height: 297mm;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="manual-toolbar">
+        <a href="index.html" class="toolbar-btn">← Design Pick 돌아가기</a>
+        <button onclick="window.print()" class="toolbar-btn primary">PDF 저장 / 인쇄</button>
+    </div>
+
+    <!-- PAGE 1: COVER -->
+    <section class="page cover">
+        <div class="cover-bg-accent"></div>
+        <div class="cover-top">
+            <span>DESIGN PICK BRAND SYSTEM</span>
+            <span>VERSION 3.0 · 2026</span>
+        </div>
+        <div class="cover-center">
+            <svg class="cover-logo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M 50 8 L 86.37 29 L 86.37 71 L 50 92 L 13.63 71 L 13.63 29 Z M 50 24 L 72.52 37 L 72.52 63 L 50 76 L 27.48 63 L 27.48 37 Z" fill="#4F46E5"/>
+                <circle cx="50" cy="24" r="4.5" fill="#06B6D4"/>
+            </svg>
+            <div class="cover-kicker">Brand & Design System Manual</div>
+            <h1 class="cover-title">Design Pick<br>디자인 가이드</h1>
+            <p class="cover-sub">
+                디자인픽(Design Pick)의 브랜드 철학, 공식 로고 규격, 컬러 토큰, 타이포그래피 및 UI 컴포넌트 원칙을 정의한 공식 디자인 매뉴얼입니다.
+            </p>
+        </div>
+        <div class="cover-footer">
+            <span>https://designs.kro.kr</span>
+            <span>© 2026 Design Pick Team. All rights reserved.</span>
+        </div>
+    </section>
+
+    <!-- PAGE 2: BRAND IDENTITY & LOGO SYSTEM -->
+    <section class="page">
+        <div class="page-header">
+            <span>01 · Brand & Logo System</span>
+            <span>Design Pick Manual v3.0</span>
+        </div>
+        <div class="page-body">
+            <div class="sec-num">Section 01</div>
+            <h2>브랜드 아이덴티티 & 로고 시스템</h2>
+            <p class="lead">
+                Design Pick은 정밀한 색상 추출(Precision)과 끊임없는 시각적 영감(Inspiration)을 연결하는 올인원 컬러 플랫폼입니다.
+            </p>
+
+            <div class="grid-3" style="margin-bottom: 24px;">
+                <div class="card">
+                    <div class="card-title">Precision</div>
+                    <div class="card-desc">RGB, HEX, CMYK를 오차 없이 실시간으로 동기화하고 추출하는 정밀함.</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Curated Archive</div>
+                    <div class="card-desc">16개 카테고리 6,400+ 컬러와 73+ 인스피레이션을 체계적으로 분류.</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Open Accessibility</div>
+                    <div class="card-desc">디자이너와 개발자 누구나 무료로 즉시 활용할 수 있는 열린 도구.</div>
+                </div>
+            </div>
+
+            <h3>공식 심볼 규격 (Hollow Hexagonal Ring)</h3>
+            <div class="logo-anatomy-box">
+                <div class="clearspace-frame">
+                    <span class="clearspace-label">Clear Space ≥ 25%</span>
+                    <svg width="80" height="80" viewBox="0 0 100 100" fill="none">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M 50 8 L 86.37 29 L 86.37 71 L 50 92 L 13.63 71 L 13.63 29 Z M 50 24 L 72.52 37 L 72.52 63 L 50 76 L 27.48 63 L 27.48 37 Z" fill="#4F46E5"/>
+                        <circle cx="50" cy="24" r="4" fill="#06B6D4"/>
+                    </svg>
+                </div>
+                <div style="max-width: 300px;">
+                    <div class="card-title" style="margin-bottom: 8px;">Hollow Center 원칙</div>
+                    <p class="card-desc">
+                        로고의 중앙은 항상 투명하게 비워두며(Hollow Center), 색상은 외곽 육각 변과 상단 도트에만 적용합니다. 웹 UI에서는 피커의 현재 색상과 실시간 연동됩니다.
+                    </p>
+                </div>
+            </div>
+
+            <h3>금지 규정 (Don'ts)</h3>
+            <div class="grid-3">
+                <div class="dont-box">
+                    <svg width="48" height="48" viewBox="0 0 100 100"><polygon points="50,8 86,29 86,71 50,92 14,71 14,29" fill="#4F46E5"/></svg>
+                    <div class="dont-tag">중앙 채우기 금지</div>
+                </div>
+                <div class="dont-box">
+                    <svg width="68" height="36" viewBox="0 0 100 100" preserveAspectRatio="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M 50 8 L 86.37 29 L 86.37 71 L 50 92 L 13.63 71 L 13.63 29 Z M 50 24 L 72.52 37 L 72.52 63 L 50 76 L 27.48 63 L 27.48 37 Z" fill="#4F46E5"/></svg>
+                    <div class="dont-tag">비율 왜곡 금지</div>
+                </div>
+                <div class="dont-box">
+                    <svg width="48" height="48" viewBox="0 0 100 100" style="transform:rotate(25deg)"><path fill-rule="evenodd" clip-rule="evenodd" d="M 50 8 L 86.37 29 L 86.37 71 L 50 92 L 13.63 71 L 13.63 29 Z M 50 24 L 72.52 37 L 72.52 63 L 50 76 L 27.48 63 L 27.48 37 Z" fill="#94A3B8"/></svg>
+                    <div class="dont-tag">임의 회전 및 저대비 금지</div>
+                </div>
+            </div>
+        </div>
+        <div class="page-footer">
+            <span>Design Pick Brand Guidelines</span>
+            <span>Page 02</span>
+        </div>
+    </section>
+
+    <!-- PAGE 3: COLOR SYSTEM -->
+    <section class="page">
+        <div class="page-header">
+            <span>02 · Color System</span>
+            <span>Design Pick Manual v3.0</span>
+        </div>
+        <div class="page-body">
+            <div class="sec-num">Section 02</div>
+            <h2>브랜드 컬러 & 테마 토큰</h2>
+            <p class="lead">
+                Design Pick의 공식 브랜드 컬러와 라이트/다크 모드 시스템 토큰입니다. 모든 컴포넌트는 CSS 변수를 통해 일관된 대비를 유지합니다.
+            </p>
+
+            <h3>공식 브랜드 팔레트</h3>
+            <div class="grid-4" style="margin-bottom: 24px;">
+                <div class="swatch-card">
+                    <div class="swatch-color" style="background:#4F46E5;"></div>
+                    <div class="swatch-info">
+                        <div class="swatch-name">Primary Indigo</div>
+                        <div class="swatch-meta">HEX #4F46E5<br>RGB 79, 70, 229<br>CMYK 66, 69, 0, 10</div>
+                    </div>
+                </div>
+                <div class="swatch-card">
+                    <div class="swatch-color" style="background:#06B6D4;"></div>
+                    <div class="swatch-info">
+                        <div class="swatch-name">Accent Cyan</div>
+                        <div class="swatch-meta">HEX #06B6D4<br>RGB 6, 182, 212<br>CMYK 97, 14, 0, 17</div>
+                    </div>
+                </div>
+                <div class="swatch-card">
+                    <div class="swatch-color" style="background:#0F172A;"></div>
+                    <div class="swatch-info">
+                        <div class="swatch-name">Slate Ink</div>
+                        <div class="swatch-meta">HEX #0F172A<br>RGB 15, 23, 42<br>CMYK 64, 45, 0, 84</div>
+                    </div>
+                </div>
+                <div class="swatch-card">
+                    <div class="swatch-color" style="background:#F8FAFC; border-bottom:1px solid #E2E8F0;"></div>
+                    <div class="swatch-info">
+                        <div class="swatch-name">Mist Surface</div>
+                        <div class="swatch-meta">HEX #F8FAFC<br>RGB 248, 250, 252<br>CMYK 2, 1, 0, 1</div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>라이트 / 다크 모드 시맨틱 토큰</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>CSS Variable</th>
+                        <th>Light Mode</th>
+                        <th>Dark Mode</th>
+                        <th>Usage</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>--bg-color</code></td><td>#F8FAFC</td><td>#313338</td><td>메인 캔버스 배경</td></tr>
+                    <tr><td><code>--card-bg</code></td><td>#FFFFFF</td><td>#2B2D31</td><td>카드, 패널, 모달 배경</td></tr>
+                    <tr><td><code>--input-bg</code></td><td>#FFFFFF</td><td>#1E1F22</td><td>입력창, 코드 박스, 네비바</td></tr>
+                    <tr><td><code>--text-color</code></td><td>#0F172A</td><td>#F2F3F5</td><td>기본 본문 및 타이틀</td></tr>
+                    <tr><td><code>--secondary-text</code></td><td>#475569</td><td>#B5BAC1</td><td>보조 텍스트 및 캡션</td></tr>
+                    <tr><td><code>--accent-color</code></td><td>#4F46E5</td><td>#5865F2</td><td>강조 링크, 활성 테두리</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="page-footer">
+            <span>Design Pick Brand Guidelines</span>
+            <span>Page 03</span>
+        </div>
+    </section>
+
+    <!-- PAGE 4: TYPOGRAPHY & COMPONENTS -->
+    <section class="page">
+        <div class="page-header">
+            <span>03 · Typography & UI Components</span>
+            <span>Design Pick Manual v3.0</span>
+        </div>
+        <div class="page-body">
+            <div class="sec-num">Section 03</div>
+            <h2>타이포그래피 & 컴포넌트 원칙</h2>
+            <p class="lead">
+                한글 가독성이 뛰어난 Pretendard를 기본 서체로, 영문·수치 정밀도를 위해 Inter와 Monaco를 조합합니다.
+            </p>
+
+            <div class="card" style="margin-bottom: 22px;">
+                <div class="type-row">
+                    <span style="font-size:28px; font-weight:800; letter-spacing:-0.5px;">디자인픽 컬러 시스템</span>
+                    <span class="type-meta">H2 · 28px · 800 · -0.5px</span>
+                </div>
+                <div class="type-row">
+                    <span style="font-size:18px; font-weight:700;">카테고리 및 카드 타이틀</span>
+                    <span class="type-meta">H3 · 18px · 700</span>
+                </div>
+                <div class="type-row">
+                    <span style="font-size:14px; font-weight:500;">정확한 색상 추출과 배색 가이드를 제공합니다.</span>
+                    <span class="type-meta">Body · 14px · 500</span>
+                </div>
+                <div class="type-row" style="border-bottom:none;">
+                    <span style="font-size:13px; font-family:Monaco, monospace; font-weight:700;">#4F46E5 · rgb(79, 70, 229)</span>
+                    <span class="type-meta">Code · 13px · Monaco</span>
+                </div>
+            </div>
+
+            <h3>UI 컴포넌트 & 레이아웃 규칙</h3>
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-title">모서리 반경 (Border Radius)</div>
+                    <div class="card-desc">버튼·입력창 <code>12px</code>, 일반 카드 <code>14–20px</code>, 대형 피커 박스 <code>24px</code>, 필터 칩 <code>999px</code>.</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">아이콘 & 이모지 원칙</div>
+                    <div class="card-desc">UI 내 장식용 이모지 사용을 지양하고, 인라인 SVG 심볼과 컬러 도트 인디케이터를 사용합니다.</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">그리드 & 여백</div>
+                    <div class="card-desc">최대 너비 <code>1280px</code> 중앙 정렬. 데스크탑 <code>40px</code>, 모바일 <code>16px</code> 패딩 적용.</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">성능 및 캐시</div>
+                    <div class="card-desc">6,400+ 컬러 검색은 O(N) Set 기반으로 처리하며, 보관함은 Cache API로 영구 보존합니다.</div>
+                </div>
+            </div>
+        </div>
+        <div class="page-footer">
+            <span>Design Pick Brand Guidelines</span>
+            <span>Page 04</span>
+        </div>
+    </section>
+
+</body>
+</html>
