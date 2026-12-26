@@ -58,7 +58,9 @@ html, body {
 }
 
 body {
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
+    min-height: 100dvh;
 }
 
 /* ─── Navbar ─────────────────────────────────── */
@@ -112,9 +114,7 @@ body {
 /* ─── Tab Content ─────────────────────────────── */
 .tab-content {
     display: none;
-    height: calc(100dvh - 60px);
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
+    min-height: calc(100dvh - 60px);
 }
 
 .tab-content.active {
